@@ -1,0 +1,18 @@
+# Terraform state — never commit these
+.terraform/
+.terraform.lock.hcl
+terraform.tfstate
+terraform.tfstate.backup
+*.tfstate
+*.tfstate.*
+
+# Local variable overrides with real values
+terraform.tfvars
+
+# Crash logs
+crash.log
+crash.*.log
+
+# SSH keys
+*.pem
+*.key

@@ -1,0 +1,9 @@
+# Copy this file to terraform.tfvars and fill in your values.
+# terraform.tfvars is gitignored — never commit real values.
+
+aws_region     = "us-east-1"
+home_ip        = "70.106.201.114/32"
+instance_type  = "t3.micro"
+key_pair_name  = "my-keypair"          # Name of your existing EC2 Key Pair
+users          = ["devuser1", "devuser2"]
+volume_size_gb = 20
