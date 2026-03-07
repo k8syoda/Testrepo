@@ -1,0 +1,17 @@
+services:
+  web:
+    build: .
+    image: docker-web:latest
+    container_name: web
+    ports:
+      - "443:443"
+    volumes:
+      # Self-signed test certificate, generated at bootstrap time
+      - /opt/docker-web/certs:/etc/nginx/certs:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "--no-check-certificate", "https://localhost/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
